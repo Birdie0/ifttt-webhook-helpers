@@ -9,14 +9,13 @@
 		"lint:check": "tsc --noEmit"
 	},
 	"dependencies": {
-		"jsdom": "^29.1.1",
-		"undici": "^8.2.0"
+		"jsdom": "^29.1.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.4.14",
+		"@biomejs/biome": "^2.4.15",
 		"@total-typescript/tsconfig": "^1.0.4",
-		"@types/jsdom": "^28.0.1",
-		"@vercel/node": "^5.7.15",
+		"@types/jsdom": "^28.0.3",
+		"@vercel/node": "^5.8.2",
 		"typescript": "~6.0.3"
 	},
 	"engines": {
