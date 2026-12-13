@@ -43,7 +43,9 @@ const handler: VercelApiHandler = async (req, res) => {
 			const height = +matchGroup.groups.height
 			isVertical = width < height
 		}
-		res.send({ duration, is_vertical: isVertical })
+		res
+			.setHeader('Cache-Control', `max-age=86400, public`)
+			.send({ duration, is_vertical: isVertical })
 	} catch {
 		res.status(400).send({ message: 'error' })
 	}
