@@ -10,7 +10,7 @@ const handler: VercelApiHandler = async (req, res) => {
 		return
 	}
 
-	res.setHeader('Cache-Control', `max-age=86400, public`)
+	res.setHeader('Cache-Control', `s-maxage=86400, public`)
 
 	const { youtube_url } = req.body as { youtube_url: string }
 
