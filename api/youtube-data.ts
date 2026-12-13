@@ -1,5 +1,8 @@
 import type { VercelApiHandler } from '@vercel/node'
-import dayjs from '../lib/dayjs'
+import dayjs from 'dayjs'
+import duration from 'dayjs/plugin/duration'
+
+dayjs.extend(duration)
 
 const handler: VercelApiHandler = async (req, res) => {
 	if (!process.env.YOUTUBE_TOKEN) {
