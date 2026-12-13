@@ -10,6 +10,8 @@ const handler: VercelApiHandler = async (req, res) => {
 		return
 	}
 
+	res.setHeader('Cache-Control', `max-age=86400, public`)
+
 	const { youtube_url } = req.body as { youtube_url: string }
 
 	const youtubeId = (youtube_url || '').match(/(?:\/|\?v=)?([\w-]{11})$/)?.[1]
@@ -43,9 +45,7 @@ const handler: VercelApiHandler = async (req, res) => {
 			const height = +matchGroup.groups.height
 			isVertical = width < height
 		}
-		res
-			.setHeader('Cache-Control', `max-age=86400, public`)
-			.send({ duration, is_vertical: isVertical })
+		res.send({ duration, is_vertical: isVertical })
 	} catch {
 		res.status(400).send({ message: 'error' })
 	}
