@@ -12,7 +12,7 @@ const handler: VercelApiHandler = async (req, res) => {
 
 	const { youtube_url } = req.body as { youtube_url: string }
 
-	const youtubeId = (youtube_url || '').match(/(?:\/|\?v=)[\w-]{11}$/)?.[1]
+	const youtubeId = (youtube_url || '').match(/(?:\/|\?v=)?([\w-]{11})$/)?.[1]
 
 	if (!youtubeId) {
 		res.status(400).send({ message: 'invalid youtube_url' })
