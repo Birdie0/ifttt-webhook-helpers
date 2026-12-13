@@ -1,9 +1,8 @@
-import { env } from 'node:process'
 import type { VercelApiHandler } from '@vercel/node'
 import dayjs from '../lib/dayjs'
 
 const handler: VercelApiHandler = async (req, res) => {
-	if (!env.YOUTUBE_TOKEN) {
+	if (!process.env.YOUTUBE_TOKEN) {
 		res.status(400).send({ message: 'missing youtube token' })
 		return
 	}
@@ -21,7 +20,7 @@ const handler: VercelApiHandler = async (req, res) => {
 	const searchParams = new URLSearchParams({
 		id: youtubeId,
 		part: 'contentDetails,player',
-		key: env.YOUTUBE_TOKEN,
+		key: process.env.YOUTUBE_TOKEN,
 		maxHeight: '8192',
 		maxWidth: '8192',
 	})
