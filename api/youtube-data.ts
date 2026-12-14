@@ -1,4 +1,5 @@
 import type { VercelApiHandler } from '@vercel/node'
+import type { VideoList } from '../types/youtube'
 
 const handler: VercelApiHandler = async (req, res) => {
 	if (!process.env.YOUTUBE_TOKEN) {
@@ -11,7 +12,7 @@ const handler: VercelApiHandler = async (req, res) => {
 	const youtubeId = (youtube_url || '').match(/[\w-]{11}$/)?.[0]
 
 	if (!youtubeId) {
-		res.status(400).send({ message: 'invalid youtube_url' })
+		res.status(422).send({ message: 'invalid youtube_url' })
 		return
 	}
 
@@ -26,15 +27,27 @@ const handler: VercelApiHandler = async (req, res) => {
 
 	try {
 		const response = await fetch(`${url}?${searchParams}`)
-		const body = await response.json()
+		if (!response.ok) {
+			res.status(400).send({ message: 'youtube api request failed' })
+			return
+		}
+
+		const body = (await response.json()) as VideoList
+		const video = body.items[0]
+		if (!video) {
+			res.status(404).send({ message: 'video not found' })
+			return
+		}
+
 		const duration = Temporal.Duration.from(
-			body.items[0].contentDetails.duration,
-		).total({ unit: 'second' })
-		const { embedWidth, embedHeight } = body.items[0].player
+			video.contentDetails.duration,
+		).total('seconds')
+		const { embedWidth, embedHeight } = video.player
 		const isVertical = +embedWidth < +embedHeight
 		res.send({ duration, is_vertical: isVertical })
-	} catch {
-		res.status(400).send({ message: 'error' })
+	} catch (error) {
+		console.error(error)
+		res.status(500).send({ message: 'error' })
 	}
 }
 
