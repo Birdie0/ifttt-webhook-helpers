@@ -30,7 +30,7 @@ const handler: VercelApiHandler = async (req, res) => {
 		const duration = Temporal.Duration.from(
 			body.items[0].contentDetails.duration,
 		).total({ unit: 'second' })
-		const { embedWidth, embedHeight } = body.items[0].player.embedHtml
+		const { embedWidth, embedHeight } = body.items[0].player
 		const isVertical = +embedWidth < +embedHeight
 		res.send({ duration, is_vertical: isVertical })
 	} catch {
