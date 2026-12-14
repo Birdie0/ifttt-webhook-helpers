@@ -1,8 +1,4 @@
 import type { VercelApiHandler } from '@vercel/node'
-import dayjs from 'dayjs'
-import duration from 'dayjs/plugin/duration.js'
-
-dayjs.extend(duration)
 
 const handler: VercelApiHandler = async (req, res) => {
 	if (!process.env.YOUTUBE_TOKEN) {
@@ -31,9 +27,9 @@ const handler: VercelApiHandler = async (req, res) => {
 	try {
 		const response = await fetch(`${url}?${searchParams}`)
 		const body = await response.json()
-		const duration = dayjs
-			.duration(body.items[0].contentDetails.duration)
-			.asSeconds()
+		const duration = Temporal.Duration.from(
+			body.items[0].contentDetails.duration,
+		).total({ unit: 'second' })
 		const { embedWidth, embedHeight } = body.items[0].player.embedHtml
 		const isVertical = +embedWidth < +embedHeight
 		res.send({ duration, is_vertical: isVertical })
