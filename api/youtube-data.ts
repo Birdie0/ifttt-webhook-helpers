@@ -19,10 +19,10 @@ const handler: VercelApiHandler = async (req, res) => {
 	const url = 'https://www.googleapis.com/youtube/v3/videos'
 	const searchParams = new URLSearchParams({
 		id: youtubeId,
-		part: 'contentDetails,player',
 		key: process.env.YOUTUBE_TOKEN,
 		maxHeight: '8192',
 		maxWidth: '8192',
+		part: 'contentDetails,player',
 	})
 
 	try {
